@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="robots" content="noindex, nofollow">
+  <title>All Details Matter — App Questionnaire for Jason</title>
+  <style>
+    :root {
+      --red: #C8102E;
+      --black: #111111;
+      --white: #FFFFFF;
+      --bg: #F4F4F5;
+      --card: #FFFFFF;
+      --text: #111111;
+      --muted: #5C5C5C;
+      --border: #D9D9D9;
+      --elevated: #FAFAFA;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+    }
+    .brand {
+      background: var(--black);
+      color: var(--white);
+      padding: 20px 20px 24px;
+      border-radius: 16px;
+    }
+    .brand-kicker {
+      color: var(--red);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+    }
+    .brand h1 {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 700;
+      margin: 8px 0 0;
+      color: var(--white);
+    }
+    .brand h1 span { color: var(--red); }
+    .brand .tagline {
+      font-size: 16px;
+      line-height: 22px;
+      font-style: italic;
+      margin-top: 8px;
+    }
+    .brand .subtitle {
+      font-size: 15px;
+      line-height: 22px;
+      margin-top: 12px;
+    }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .toc h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .toc li { margin: 6px 0; }
+    .toc a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    section.block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+    section.block h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 28px;
+    }
+    p { margin: 0 0 12px; }
+    .caption, .hint, .muted {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .caption { margin-bottom: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 16px;
+      font-size: 15px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th:not(:first-child), td:not(:first-child) { text-align: right; }
+    th {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .q { margin-bottom: 28px; }
+    .q-prompt {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hint { margin-bottom: 10px; }
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button.choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: 12px 14px;
+      margin: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    button.choice[aria-pressed="true"] {
+      border: 2px solid var(--red);
+      background: var(--red);
+      color: var(--white);
+      font-weight: 600;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 22px;
+      resize: none;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .other-wrap { margin-top: 8px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .actions a, .actions button {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      min-height: 52px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    a.btn-text { background: var(--red); color: var(--white); border: none; }
+    a.btn-email { background: var(--black); color: var(--white); border: none; }
+    button.btn-copy {
+      background: var(--white);
+      color: var(--red);
+      border: 2px solid var(--red);
+    }
+    #preview {
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text);
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      max-height: 360px;
+      overflow: auto;
+    }
+    .progress {
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .back-top {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--red);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .toc-label { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand" id="top">
+      <div class="brand-kicker">ADM</div>
+      <h1>ALL DETAILS <span>MATTER</span></h1>
+      <div class="tagline">Every Detail. Every Time.</div>
+      <div class="subtitle">App Questionnaire for Jason</div>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#ideas">The ideas</a></li>
+        <li><a href="#prices">Your price list today</a></li>
+        <li><a href="#section-a">A. Services &amp; Pricing</a></li>
+        <li><a href="#section-b">B. Your Schedule &amp; Service Area</a></li>
+        <li><a href="#section-c">C. Booking Rules</a></li>
+        <li><a href="#section-d">D. Payments</a></li>
+        <li><a href="#section-e">E. Receipts</a></li>
+        <li><a href="#section-f">F. Marketing</a></li>
+        <li><a href="#section-g">G. Ease of Use &amp; Style</a></li>
+        <li><a href="#section-h">H. Anything Else</a></li>
+        <li><a href="#send">Send my answers</a></li>
+      </ol>
+    </nav>
+
+    <section class="block" id="ideas">
+      <h2>The ideas</h2>
+      <p>Hey Jason — your dad asked us to build a booking, payments and marketing app for All Details Matter, built around the cards, price list and black/red/white look you already have. Here's what we're thinking — tell us how you actually want it to work.</p>
+      <p>Customers scan your QR code (on your card, flyer, or trailer) and book from a page in your colors, with your exact prices and add-ons.</p>
+      <p>You get a simple job screen on your phone: today's appointments, directions, before and after photos, and add-ons on the spot.</p>
+      <p>Payments can include card, Apple Pay, Google Pay, and tap-to-pay through your own Stripe account later, plus logging cash, Venmo, Zelle, and Cash App so every job is tracked in one place. An optional deposit at booking can cut down on no-shows.</p>
+      <p>When a job is done, the customer can get a branded receipt by text or email, with services, photos, the total, and a "Book Again" button.</p>
+      <p>A customer list builds itself from bookings, so you can send rebook reminders, review requests, referral offers, and seasonal promos — and reach new customers with a Google Business profile, Instagram, and flyers that carry the same QR code.</p>
+      <p>Nothing is required — skip anything you're unsure about. Rough answers are fine. This usually takes about 10–15 minutes. Your answers are saved on this phone as you go.</p>
+    </section>
+
+    <section class="block" id="prices">
+      <h2>Your price list today</h2>
+      <p class="caption">As on your flyer. You can change anything in the questions below. Full Detail is listed as best value on the flyer. Ceramic is starting at $250.</p>
+      <table>
+        <thead>
+          <tr><th>Vehicle</th><th>Exterior</th><th>Interior</th><th>Full Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Small Car</td><td>$80</td><td>$90</td><td>$150</td></tr>
+          <tr><td>Mid-size</td><td>$90</td><td>$100</td><td>$170</td></tr>
+          <tr><td>Large</td><td>$100</td><td>$120</td><td>$190</td></tr>
+          <tr><td>SUV</td><td>$110</td><td>$130</td><td>$210</td></tr>
+          <tr><td>Large SUV</td><td>$130</td><td>$150</td><td>$240</td></tr>
+          <tr><td>Truck</td><td>$120</td><td>$140</td><td>$220</td></tr>
+          <tr><td>Van</td><td>$130</td><td>$150</td><td>$240</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr><th>Add-on</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pet Hair</td><td>+$30</td></tr>
+          <tr><td>Steam</td><td>+$40</td></tr>
+          <tr><td>Ceramic</td><td>Starting at $250</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="section-a">
+      <h2>A. Services &amp; Pricing</h2>
+      <p class="progress" id="progress">You've answered 0 of 42. Nothing is required.</p>
+      <div id="questions-a"></div>
+    </section>
+    <section class="block" id="section-b">
+      <h2>B. Your Schedule &amp; Service Area</h2>
+      <div id="questions-b"></div>
+    </section>
+    <section class="block" id="section-c">
+      <h2>C. Booking Rules</h2>
+      <div id="questions-c"></div>
+    </section>
+    <section class="block" id="section-d">
+      <h2>D. Payments</h2>
+      <div id="questions-d"></div>
+    </section>
+    <section class="block" id="section-e">
+      <h2>E. Receipts</h2>
+      <div id="questions-e"></div>
+    </section>
+    <section class="block" id="section-f">
+      <h2>F. Marketing</h2>
+      <div id="questions-f"></div>
+    </section>
+    <section class="block" id="section-g">
+      <h2>G. Ease of Use &amp; Style</h2>
+      <div id="questions-g"></div>
+    </section>
+    <section class="block" id="section-h">
+      <h2>H. Anything Else</h2>
+      <div id="questions-h"></div>
+    </section>
+
+    <section class="block" id="send">
+      <h2>Send my answers</h2>
+      <p>This gathers everything you entered into one readable note. Text it or email it — you'll pick the person in your phone's app — or copy it to paste anywhere you like.</p>
+      <div class="actions">
+        <a class="btn-text" id="btn-text" href="#">Text it</a>
+        <a class="btn-email" id="btn-email" href="#">Email it</a>
+        <button type="button" class="btn-copy" id="btn-copy">Copy answers</button>
+      </div>
+      <div class="muted" style="margin-bottom:8px;">Preview</div>
+      <pre id="preview"></pre>
+      <p style="margin-top:16px;">Thanks, Jason. Next step: we build a first version around your answers, prices and branding, and you try it on your phone — book a fake job, run it, take a payment — and tell us what to change.</p>
+      <p>All Details Matter · Every Detail. Every Time.</p>
+      <a class="back-top" href="#top">Back to top</a>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    var RED = "#C8102E";
+    var STORAGE_KEY = "adm-questionnaire-jason-v1";
+    var SECTIONS = [
+      {
+        id: "section-a",
+        heading: "A. Services & Pricing",
+        questions: [
+          { id: "q1", n: 1, type: "mc", prompt: "Is your price list final, or do you want to change anything before it goes in the app?", options: ["Final as-is", "Some changes (I'll list them below)"] },
+          { id: "q2", n: 2, type: "p", prompt: "If changes, what would you change?" },
+          { id: "q3", n: 3, type: "mc", prompt: "How should we handle vehicles in between sizes (e.g. a small SUV or a crew-cab truck)?", options: ["Customer picks the closer size", "I adjust at the job"], other: true },
+          { id: "q4", n: 4, type: "mc", prompt: "Do you want an extra-dirty surcharge (heavy mud, sand, trash, etc.)?", options: ["Yes", "No", "Decide at the job"] },
+          { id: "q5", n: 5, type: "sa", prompt: "If yes, how much?" },
+          { id: "q6", n: 6, type: "mc", prompt: "Ceramic: fixed packages with set prices, or a quote after seeing the vehicle/photos?", options: ["Fixed packages", "Quote each time", "Both"] },
+          { id: "q7", n: 7, type: "p", prompt: "About how long does each service take? (So bookings block the right time.) Small Car / Mid-size / Large — Exterior, Interior, Full Detail", hint: 'e.g. "Small Car: Ext 1 hr, Int 1.5 hr, Full 2.5 hr"' },
+          { id: "q8", n: 8, type: "p", prompt: "...and SUV / Large SUV / Truck / Van — Exterior, Interior, Full Detail" },
+          { id: "q9", n: 9, type: "sa", prompt: "Extra time for add-ons (Pet Hair / Steam / Ceramic)?" },
+          { id: "q10", n: 10, type: "mc", prompt: "Any packages or memberships you'd want to offer (e.g. monthly maintenance wash, discount for regulars)?", options: ["Yes", "No", "Maybe later"] },
+          { id: "q11", n: 11, type: "p", prompt: "If yes, what would they include and cost?" }
+        ]
+      },
+      {
+        id: "section-b",
+        heading: "B. Your Schedule & Service Area",
+        questions: [
+          { id: "q12", n: 12, type: "sa", prompt: "What days and hours do you work?", hint: "e.g. Mon–Sat, 8am–5pm" },
+          { id: "q13", n: 13, type: "sa", prompt: "Max number of jobs per day?" },
+          { id: "q14", n: 14, type: "p", prompt: "Any other commitments we should block off (another job, school, set days off)?" },
+          { id: "q15", n: 15, type: "p", prompt: "How far will you travel? List your cities or zip codes." },
+          { id: "q16", n: 16, type: "mc", prompt: "Charge a travel fee outside your area?", options: ["Yes", "No"] },
+          { id: "q17", n: 17, type: "sa", prompt: "If yes, how much?" },
+          { id: "q18", n: 18, type: "mc", prompt: "Does your trailer carry its own water and power, or do you need the customer's?", options: ["Fully self-contained", "Need customer water", "Need customer power", "Need both"] }
+        ]
+      },
+      {
+        id: "section-c",
+        heading: "C. Booking Rules",
+        questions: [
+          { id: "q19", n: 19, type: "mc", prompt: "When a customer books, should it be:", options: ["Instant — goes straight on my calendar", "Request — I approve each one first"] },
+          { id: "q20", n: 20, type: "mc", prompt: "Take a deposit at booking?", options: ["Yes", "No"] },
+          { id: "q21", n: 21, type: "sa", prompt: "If yes, how much? (flat $ or %)" },
+          { id: "q22", n: 22, type: "p", prompt: "Cancellation / no-show policy?", hint: "e.g. free to cancel up to 24 hours before; deposit kept for no-shows" },
+          { id: "q23", n: 23, type: "mc", prompt: "Rain policy?", options: ["Reschedule free", "I still work (covered area)", "Case by case"], other: true },
+          { id: "q24", n: 24, type: "cb", prompt: "What info do you need from customers when they book?", options: ["Name", "Phone", "Email", "Address", "Vehicle year/make/model", "Vehicle color", "Photos", "Gate or parking notes", "Water/power access"], other: true }
+        ]
+      },
+      {
+        id: "section-d",
+        heading: "D. Payments",
+        questions: [
+          { id: "q25", n: 25, type: "cb", prompt: "Which payment methods do you take now?", options: ["Cash", "Card", "Venmo", "Zelle", "Cash App", "Apple Pay"], other: true },
+          { id: "q26", n: 26, type: "mc", prompt: "Allow tips?", options: ["Yes", "No"] },
+          { id: "q27", n: 27, type: "mc", prompt: "When do you want to collect payment?", options: ["Before the job", "After the job", "Deposit before, rest after"] }
+        ]
+      },
+      {
+        id: "section-e",
+        heading: "E. Receipts",
+        questions: [
+          { id: "q28", n: 28, type: "mc", prompt: "How should receipts go out?", options: ["Text", "Email", "Both"] },
+          { id: "q29", n: 29, type: "cb", prompt: "What should show on the receipt?", options: ["Services & add-ons", "Before/after photos", "Tip", '"Book Again" button', "Review link", "Instagram handle"], other: true },
+          { id: "q30", n: 30, type: "sa", prompt: "Any business info that needs to be on receipts (e.g. business license number)?" }
+        ]
+      },
+      {
+        id: "section-f",
+        heading: "F. Marketing",
+        questions: [
+          { id: "q31", n: 31, type: "cb", prompt: "How do you find customers right now?", options: ["Word of mouth", "Instagram", "Flyers / business cards", "Google"], other: true },
+          { id: "q32", n: 32, type: "mc", prompt: "Automatically ask for reviews after each job?", options: ["Yes — Google", "Yes — Instagram", "Both", "No"] },
+          { id: "q33", n: 33, type: "sa", prompt: "Referral reward — what would you give a customer who sends you a friend?", hint: "e.g. $10 off, free add-on" },
+          { id: "q34", n: 34, type: "p", prompt: "What kind of promos would you run?", hint: "e.g. holiday specials, first-time discount, bundle deals" },
+          { id: "q35", n: 35, type: "mc", prompt: "How often are you okay with the app texting your customers?", options: ["After each job only", "Monthly", "Every 4–6 weeks (rebook reminder)", "Rarely"] }
+        ]
+      },
+      {
+        id: "section-g",
+        heading: "G. Ease of Use & Style",
+        questions: [
+          { id: "q36", n: 36, type: "mc", prompt: "What phone do you use?", options: ["iPhone", "Android"] },
+          { id: "q37", n: 37, type: "mc", prompt: "How comfortable are you with apps and tech?", options: ["Very", "Okay", "Keep it as simple as possible"] },
+          { id: "q38", n: 38, type: "p", prompt: "What would make an app annoying for you to use on the job?" },
+          { id: "q39", n: 39, type: "p", prompt: "Have you looked at other apps (e.g. Square, Urable, Mobile Tech RX)? What did you like or dislike?" },
+          { id: "q40", n: 40, type: "mc", prompt: "What vibe should the booking page have?", options: ["Clean & simple", "Bold & sporty", "Premium / high-end"], other: true },
+          { id: "q41", n: 41, type: "mc", prompt: "Should customers see your Instagram before/after photos on the booking page?", options: ["Yes", "No"] }
+        ]
+      },
+      {
+        id: "section-h",
+        heading: "H. Anything Else",
+        questions: [
+          { id: "q42", n: 42, type: "p", prompt: "Anything we missed, or anything you'd really like the app to do?" }
+        ]
+      }
+    ];
+
+    var QUESTION_COUNT = SECTIONS.reduce(function (sum, s) { return sum + s.questions.length; }, 0);
+    var answers = {};
+    var checks = {};
+    var loaded = false;
+
+    function otherKey(id) { return id + "__other"; }
+
+    function isRecord(value) {
+      return typeof value === "object" && value !== null && !Array.isArray(value);
+    }
+
+    function asStringRecord(value) {
+      if (!isRecord(value)) return {};
+      var out = {};
+      Object.keys(value).forEach(function (key) {
+        if (typeof value[key] === "string") out[key] = value[key];
+      });
+      return out;
+    }
+
+    function asStringArrayRecord(value) {
+      if (!isRecord(value)) return {};
+      var out = {};
+      Object.keys(value).forEach(function (key) {
+        var item = value[key];
+        if (Array.isArray(item) && item.every(function (entry) { return typeof entry === "string"; })) {
+          out[key] = item;
+        }
+      });
+      return out;
+    }
+
+    function loadSaved() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { answers: {}, checks: {} };
+        var parsed = JSON.parse(raw);
+        if (!isRecord(parsed)) return { answers: {}, checks: {} };
+        return { answers: asStringRecord(parsed.answers), checks: asStringArrayRecord(parsed.checks) };
+      } catch (e) {
+        return { answers: {}, checks: {} };
+      }
+    }
+
+    function save() {
+      if (!loaded) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: answers, checks: checks }));
+        updateProgress(true);
+      } catch (e) {
+        updateProgress(false);
+      }
+    }
+
+    function formatAnswer(question) {
+      var extra = ((answers[otherKey(question.id)] || "") + "").trim();
+      if (question.type === "cb") {
+        var selected = checks[question.id] || [];
+        var parts = selected.filter(function (item) { return item !== "Other"; });
+        if (selected.indexOf("Other") !== -1 || extra) {
+          parts.push(extra ? "Other: " + extra : "Other");
+        }
+        return parts.length > 0 ? parts.join(", ") : "—";
+      }
+      var value = ((answers[question.id] || "") + "").trim();
+      if (question.type === "mc" && value === "Other") {
+        return extra ? "Other: " + extra : "Other";
+      }
+      return value === "" ? "—" : value;
+    }
+
+    function isAnswered(question) {
+      return formatAnswer(question) !== "—";
+    }
+
+    function compileAnswers() {
+      var lines = [
+        "All Details Matter — App Questionnaire for Jason",
+        "Every Detail. Every Time.",
+        ""
+      ];
+      SECTIONS.forEach(function (section) {
+        lines.push(section.heading);
+        lines.push("");
+        section.questions.forEach(function (question) {
+          lines.push(question.n + ". " + question.prompt);
+          lines.push(formatAnswer(question));
+          lines.push("");
+        });
+      });
+      return lines.join("\n").trim() + "\n";
+    }
+
+    function smsHref(body) {
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/i.test(ua);
+      var enc = encodeURIComponent(body);
+      return ios ? "sms:&body=" + enc : "sms:?body=" + enc;
+    }
+
+    function mailtoHref(body) {
+      return "mailto:?subject=" + encodeURIComponent("All Details Matter — Questionnaire answers") +
+        "&body=" + encodeURIComponent(body);
+    }
+
+    function escaped(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuestion(question) {
+      var html = '<div class="q" data-qid="' + escaped(question.id) + '">';
+      html += '<div class="q-prompt">' + question.n + ". " + escaped(question.prompt) + "</div>";
+      if (question.hint) html += '<div class="hint">' + escaped(question.hint) + "</div>";
+      if (question.type === "sa") {
+        html += '<input type="text" data-field="' + escaped(question.id) + '" value="' + escaped(answers[question.id] || "") + '" placeholder="Type your answer" autocomplete="off">';
+      } else if (question.type === "p") {
+        html += '<textarea data-field="' + escaped(question.id) + '" rows="4" placeholder="Type your answer" autocomplete="off">' + escaped(answers[question.id] || "") + "</textarea>";
+      } else {
+        html += '<div class="choices">';
+        (question.options || []).forEach(function (option) {
+          var selected = question.type === "cb"
+            ? (checks[question.id] || []).indexOf(option) !== -1
+            : (answers[question.id] || "") === option;
+          var mark = question.type === "cb" ? (selected ? "☑ " : "☐ ") : "";
+          html += '<button type="button" class="choice" data-qid="' + escaped(question.id) + '" data-type="' + question.type + '" data-option="' + escaped(option) + '" aria-pressed="' + (selected ? "true" : "false") + '">' + mark + escaped(option) + "</button>";
+        });
+        if (question.other) {
+          var showOther = question.type === "cb"
+            ? (checks[question.id] || []).indexOf("Other") !== -1
+            : (answers[question.id] || "") === "Other";
+          var mark = question.type === "cb" ? (showOther ? "☑ " : "☐ ") : "";
+          html += '<button type="button" class="choice" data-qid="' + escaped(question.id) + '" data-type="' + question.type + '" data-option="Other" aria-pressed="' + (showOther ? "true" : "false") + '">' + mark + "Other</button>";
+        }
+        html += "</div>";
+        var showOtherField = question.type === "cb"
+          ? (checks[question.id] || []).indexOf("Other") !== -1
+          : (answers[question.id] || "") === "Other";
+        html += '<div class="other-wrap"' + (showOtherField ? "" : ' style="display:none"') + '><input type="text" data-other="' + escaped(question.id) + '" value="' + escaped(answers[otherKey(question.id)] || "") + '" placeholder="If other, tell us more" autocomplete="off"></div>';
+      }
+      html += "</div>";
+      return html;
+    }
+
+    function renderAll() {
+      var map = {
+        "section-a": "questions-a",
+        "section-b": "questions-b",
+        "section-c": "questions-c",
+        "section-d": "questions-d",
+        "section-e": "questions-e",
+        "section-f": "questions-f",
+        "section-g": "questions-g",
+        "section-h": "questions-h"
+      };
+      SECTIONS.forEach(function (section) {
+        var el = document.getElementById(map[section.id]);
+        el.innerHTML = section.questions.map(renderQuestion).join("");
+      });
+      bindEvents();
+      updateCompiled();
+      updateProgress(true);
+    }
+
+    function bindEvents() {
+      document.addEventListener("input", function (e) {
+        var el = e.target;
+        if (el && el.getAttribute && el.getAttribute("data-field")) {
+          answers[el.getAttribute("data-field")] = el.value;
+          save();
+          updateCompiled();
+        } else if (el && el.getAttribute && el.getAttribute("data-other")) {
+          answers[otherKey(el.getAttribute("data-other"))] = el.value;
+          save();
+          updateCompiled();
+        }
+      });
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("button.choice") : null;
+        if (!btn) return;
+        var id = btn.getAttribute("data-qid");
+        var type = btn.getAttribute("data-type");
+        var option = btn.getAttribute("data-option");
+        if (type === "cb") {
+          var current = (checks[id] || []).slice();
+          var idx = current.indexOf(option);
+          if (idx === -1) current.push(option);
+          else current.splice(idx, 1);
+          checks[id] = current;
+        } else {
+          answers[id] = answers[id] === option ? "" : option;
+        }
+        save();
+        var q = findQuestion(id);
+        var host = btn.closest(".q");
+        var parent = host.parentNode;
+        var next = host.nextSibling;
+        host.outerHTML = renderQuestion(q);
+        var newHost = next ? next.previousSibling : parent.lastElementChild;
+        updateCompiled();
+        var other = newHost.querySelector("[data-other]");
+        var showOther = type === "cb" ? (checks[id] || []).indexOf("Other") !== -1 : answers[id] === "Other";
+        if (other && showOther) other.focus();
+      });
+    }
+
+    function findQuestion(id) {
+      for (var i = 0; i < SECTIONS.length; i++) {
+        for (var j = 0; j < SECTIONS[i].questions.length; j++) {
+          if (SECTIONS[i].questions[j].id === id) return SECTIONS[i].questions[j];
+        }
+      }
+      return null;
+    }
+
+    function updateProgress(saveOk) {
+      var count = 0;
+      SECTIONS.forEach(function (section) {
+        section.questions.forEach(function (q) {
+          if (isAnswered(q)) count += 1;
+        });
+      });
+      var el = document.getElementById("progress");
+      el.textContent = "You've answered " + count + " of " + QUESTION_COUNT + ". Nothing is required." + (saveOk ? " Answers are saved on this phone as you go." : "");
+    }
+
+    function updateCompiled() {
+      var compiled = compileAnswers();
+      document.getElementById("preview").textContent = compiled;
+      document.getElementById("btn-text").setAttribute("href", smsHref(compiled));
+      document.getElementById("btn-email").setAttribute("href", mailtoHref(compiled));
+    }
+
+    function copyAnswers() {
+      var compiled = compileAnswers();
+      var ok = false;
+      var finish = function (success) {
+        var btn = document.getElementById("btn-copy");
+        if (success) {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy answers"; }, 2000);
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(compiled).then(function () { finish(true); }).catch(function () {
+          finish(fallbackCopy(compiled));
+        });
+        return;
+      }
+      finish(fallbackCopy(compiled));
+    }
+
+    function fallbackCopy(text) {
+      var el = document.getElementById("preview");
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return document.execCommand("copy");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    document.getElementById("btn-copy").addEventListener("click", copyAnswers);
+
+    var saved = loadSaved();
+    answers = saved.answers;
+    checks = saved.checks;
+    loaded = true;
+    renderAll();
+    save();
+  })();
+  </script>
+</body>
+</html>
